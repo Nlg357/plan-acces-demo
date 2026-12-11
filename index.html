@@ -15,11 +15,11 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .hero{background:linear-gradient(160deg,#0f6f66 0%,#0b4f49 100%);color:#fff;padding:44px 20px 96px;position:relative}
+  .hero{background:linear-gradient(160deg,#0f6f66 0%,#0b4f49 100%);color:#fff;padding:40px 20px 44px}
   .hero .badge{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px}
   .hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:34px;line-height:1.12;margin:16px 0 10px;letter-spacing:-.01em}
   .hero p{margin:0;opacity:.88;font-size:15px;max-width:34ch}
-  main{max-width:620px;margin:-68px auto 0;padding:0 16px 56px}
+  main{max-width:620px;margin:0 auto;padding:18px 16px 48px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(20,32,31,.06)}
   h2{font-family:Fraunces,Georgia,serif;font-size:19px;margin:0 0 14px;letter-spacing:-.01em}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -105,7 +105,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   var map = L.map('map', {zoomControl:false, attributionControl:true}).setView([48.1119, -1.6803], 16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {maxZoom:19, attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:16, attribution:'© Esri, HERE, OpenStreetMap'}).addTo(map);
   L.circle([48.1119, -1.6803], {radius:420, color:'#0f6f66', weight:1, fillColor:'#0f6f66', fillOpacity:0.07}).addTo(map);
   L.circleMarker([48.1119, -1.6803], {radius:9, color:'#fff', weight:3, fillColor:'#0f6f66', fillOpacity:1}).addTo(map).bindPopup('Votre logement');
   [[48.1140,-1.6795,'Métro Sainte-Anne'],[48.1136,-1.6836,'Parking des Lices'],[48.1106,-1.6745,'Boulangerie']].forEach(function(p){
