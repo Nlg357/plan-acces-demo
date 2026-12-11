@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre arrivée — 12 rue de la Monnaie, Rennes</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{--ink:#12212b;--teal:#12857d;--sand:#f6f1e8;--line:#e2dbd0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--sand);line-height:1.5}
+  header{background:var(--teal);color:#fff;padding:28px 20px 24px}
+  header h1{margin:0 0 6px;font-size:26px}
+  header p{margin:0;opacity:.9;font-size:15px}
+  main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  h2{font-size:17px;margin:0 0 10px;color:var(--teal)}
+  #map{height:260px;border-radius:10px;margin-top:10px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .row:last-child{border:0}
+  .big{font-size:22px;font-weight:600;letter-spacing:1px}
+  ul{margin:0;padding-left:18px}
+  li{margin:6px 0}
+  a.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:600;margin-top:8px}
+  footer{text-align:center;font-size:13px;color:#7b7c86;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bienvenue chez vous</h1>
+  <p>12 rue de la Monnaie, 35000 Rennes — appartement 3e étage</p>
+</header>
+<main>
+  <section>
+    <h2>Votre arrivée</h2>
+    <div class="row"><span>Entrée</span><b>porche bleu, à droite de la boulangerie</b></div>
+    <div class="row"><span>Boîte à clés</span><b>à gauche du porche</b></div>
+    <div class="row"><span>Code</span><b class="big">4 1 8 2</b></div>
+    <div class="row"><span>Étage</span><b>3e, porte gauche</b></div>
+    <div class="row"><span>Wifi</span><b>Monnaie_5G / rennes2026</b></div>
+  </section>
+
+  <section>
+    <h2>Le plan</h2>
+    <p style="margin:0">Vous êtes ici. Métro Sainte-Anne à 4 minutes, parking des Lices à 6 minutes.</p>
+    <div id="map"></div>
+  </section>
+
+  <section>
+    <h2>Autour, à pied</h2>
+    <ul>
+      <li><b>2 min</b> — boulangerie, ouverte dès 6 h 30</li>
+      <li><b>3 min</b> — marché des Lices le samedi matin</li>
+      <li><b>4 min</b> — métro Sainte-Anne, ligne a</li>
+      <li><b>7 min</b> — place des Lices, restaurants</li>
+      <li><b>9 min</b> — gare de Rennes</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>À savoir</h2>
+    <ul>
+      <li>Départ avant 11 h, clés à remettre dans la boîte.</li>
+      <li>Pas de fête ni de musique après 22 h, l'immeuble est calme.</li>
+      <li>Poubelles au local, cour intérieure, sac jaune pour le recyclage.</li>
+      <li>Chauffage : molette sous le radiateur du salon.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Un souci ?</h2>
+    <div class="row"><span>Hôte</span><b>06 00 00 00 00</b></div>
+    <div class="row"><span>Réponse</span><b>sous 30 minutes</b></div>
+    <a class="btn" href="sms:0600000000">Envoyer un message</a>
+  </section>
+</main>
+<footer>Page préparée pour votre logement — exemple de démonstration.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  var map = L.map('map').setView([48.1119, -1.6803], 16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+  L.marker([48.1119, -1.6803]).addTo(map).bindPopup('Votre logement');
+  L.circle([48.1119, -1.6803], {radius:450, color:'#12857d', fillOpacity:0.08}).addTo(map);
+  [[48.1140,-1.6795,'Métro Sainte-Anne'],[48.1136,-1.6836,'Parking des Lices'],[48.1106,-1.6745,'Boulangerie']].forEach(function(p){
+    L.circleMarker([p[0],p[1]],{radius:6,color:'#12212b',fillColor:'#fff',fillOpacity:1}).addTo(map).bindPopup(p[2]);
+  });
+</script>
+</body>
+</html>
